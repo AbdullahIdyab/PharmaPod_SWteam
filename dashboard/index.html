@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmaPod V1 · Sensor dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <b>PharmaPod V1 · Sensor dashboard</b>
+    <span>Live readings from the ESP32 · surrogate batch (no medicines)</span>
+  </div>
+  <span class="pill" id="conn"><span class="dot pulse"></span><span>Connecting…</span></span>
+  <span class="pill" id="source" title="Every value is labelled as simulated or measured"><span>Data: –</span></span>
+  <span class="pill" id="clock"><span class="mono">--:--:--</span></span>
+  <button class="btn" id="themeBtn" title="Switch light / dark">◐ <span>Auto</span></button>
+  <button class="btn primary" id="exportBtn" title="Download all recorded data as an Excel file">⤓ Export to Excel</button>
+</header>
+
+<div class="wrap">
+  <section class="process" aria-label="Batch progress">
+    <div class="process-head">
+      <h2>Batch progress</h2>
+      <span class="muted" id="batchId">No batch yet</span>
+      <span id="faultReason"></span>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="process-foot">
+      <div class="bottles" id="bottles" aria-label="Bottles filled"></div>
+      <span class="muted small" id="processNote"></span>
+    </div>
+  </section>
+
+  <section class="banner ok" id="banner" role="status" aria-live="polite">
+    <div class="icon">✓</div>
+    <div class="text"><b>Waiting for data…</b><span class="muted small"></span></div>
+    <div class="actions"></div>
+  </section>
+
+  <section class="demo hidden" id="demo" aria-label="Demo controls">
+    <span class="label">Demo controls · mock ESP32 only</span>
+    <div class="group" id="demoRun">
+      <label class="small muted" for="scenSel">Scenario:</label>
+      <select id="scenSel" class="select"></select>
+      <button class="btn small primary" id="startBtn" title="Start a new batch with the chosen scenario">▶ Start batch</button>
+      <button class="btn small" id="stopBtn" title="Abort the running batch and go back to Idle">■ Stop</button>
+      <span class="small" id="runNote" role="status"></span>
+    </div>
+    <div class="group" id="demoInject"><span class="small muted">Inject fault:</span></div>
+    <div class="group" id="demoSpeed"><span class="small muted">Speed:</span></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" data-tab="trends" aria-selected="false">Trends</button>
+    <button class="tab" role="tab" data-tab="alarms" aria-selected="false">Alarms <span class="count hidden" id="alarmCount">0</span></button>
+    <button class="tab" role="tab" data-tab="batch" aria-selected="false">Batch QC</button>
+    <button class="tab" role="tab" data-tab="sensors" aria-selected="false">Sensor info</button>
+  </nav>
+
+  <main>
+    <section id="tab-overview"></section>
+
+    <section id="tab-trends" class="hidden">
+      <div class="trends">
+        <div class="panel"><div class="chan-list" id="chanList"></div></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3 id="trendTitle">–</h3>
+            <div class="seg" id="winSeg" aria-label="Time window">
+              <button data-win="120">2 min</button><button data-win="600">10 min</button><button data-win="3600">1 h</button><button data-win="0">All</button>
+            </div>
+            <button class="btn small" id="tableToggle">Show data table</button>
+          </div>
+          <div class="panel-body">
+            <div class="chart-wrap" id="chartWrap">
+              <svg class="chart" id="chart" role="img"></svg>
+              <div class="tooltip hidden" id="tooltip"></div>
+            </div>
+            <div class="small muted" id="trendNote" style="margin-top:6px"></div>
+            <div class="table-scroll hidden" id="trendTable" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-alarms" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Alarms</h3>
+          <div class="seg" id="alarmSeg">
+            <button data-f="attention">Needs attention</button><button data-f="active">Active now</button><button data-f="all">All history</button>
+          </div>
+          <button class="btn small" id="ackAll">Acknowledge all</button>
+        </div>
+        <div class="table-scroll" id="alarmTable"></div>
+      </div>
+    </section>
+
+    <section id="tab-batch" class="hidden">
+      <div class="panel" style="margin-bottom:12px">
+        <div class="panel-head">
+          <h3>Batch QC</h3>
+          <label class="small muted">Batch <select id="batchSel"></select></label>
+        </div>
+        <div class="panel-body" id="batchSummary"></div>
+      </div>
+      <div class="batch-grid" id="batchGrid"></div>
+    </section>
+
+    <section id="tab-sensors" class="hidden">
+      <div class="panel">
+        <div class="panel-head"><h3>Sensors and limits</h3><span class="small muted">From channels.json — the same file the ESP32 uses</span></div>
+        <div class="table-scroll" id="sensorTable" style="max-height:none"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Limits come from the PharmaPod V1 design basis, the revised process flow diagram and the buck converter report.
+    Values marked “assumption” are not fixed by those documents yet. Data is recorded in this browser tab only; use Export to keep it.
+  </footer>
+</div>
+
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

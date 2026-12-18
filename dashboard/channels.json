@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "note": "One entry per displayed channel. lo/hi are the alarm limits (null = no limit). scale_min/scale_max are only for drawing. The ESP32 serves this same file to the dashboard.",
+  "channels": [
+    {
+      "tag": "TT-101", "name": "Vessel temperature", "group": "Process", "unit": "°C", "decimals": 1,
+      "lo": 21, "hi": 25, "setpoint": 23, "scale_min": 15, "scale_max": 30,
+      "checked": "From first dosing until filling is complete, and while the batch is held after a fault",
+      "source": "Design basis: process temperature 21–25 °C. PFD: TT/TIC-101, SP 23 °C, TAL 21, TAH 25. Sensor ±0.5 °C.",
+      "assumption": false
+    },
+    {
+      "tag": "SIC-101", "name": "Stirrer speed", "group": "Process", "unit": "rpm", "decimals": 0,
+      "lo": 200, "hi": 600, "setpoint": 400, "scale_min": 0, "scale_max": 700,
+      "checked": "While mixing, once the stirrer has reached speed",
+      "source": "Design basis: start ~400 rpm for ~5 min, investigate 200–600 rpm. PFD: R-101 impeller 200–600 rpm.",
+      "assumption": false
+    },
+    {
+      "tag": "WI-101", "name": "Vessel mass (load cells)", "group": "Process", "unit": "g", "decimals": 1,
+      "lo": null, "hi": 600, "setpoint": 517, "scale_min": 0, "scale_max": 650,
+      "checked": "Always (upper limit only)",
+      "source": "PFD: vessel load cells, gravimetric dose check; mixed batch 517 g (500 ± 10 mL). 600 g upper limit is an assumption.",
+      "assumption": true
+    },
+    {
+      "tag": "WI-105", "name": "Filling scale", "group": "Process", "unit": "g", "decimals": 1,
+      "lo": 98.2, "hi": 108.6, "setpoint": 103, "scale_min": 0, "scale_max": 120,
+      "checked": "When a bottle has finished filling (final QC)",
+      "source": "Design basis: each fill 95–105 mL. PFD: fill by mass on WI-105, ρ ≈ 1.034 g/mL → 98.2–108.6 g.",
+      "assumption": false
+    },
+    {
+      "tag": "TI-105", "name": "Fill line temperature", "group": "Process", "unit": "°C", "decimals": 1,
+      "lo": 21, "hi": 25, "setpoint": null, "scale_min": 15, "scale_max": 30,
+      "checked": "While filling",
+      "source": "PFD: TI-105 on the fill line. Design basis: 21–25 °C until filling is complete.",
+      "assumption": false
+    },
+    {
+      "tag": "TI-101", "name": "Water reservoir temperature", "group": "Feeds & utilities", "unit": "°C", "decimals": 1,
+      "lo": 15, "hi": 30, "setpoint": null, "scale_min": 10, "scale_max": 35,
+      "checked": "Always",
+      "source": "PFD: TI-101 on T-101. No limit given in the documents; 15–30 °C is an assumption.",
+      "assumption": true
+    },
+    {
+      "tag": "TI-102", "name": "Glycerol reservoir temperature", "group": "Feeds & utilities", "unit": "°C", "decimals": 1,
+      "lo": 15, "hi": 30, "setpoint": null, "scale_min": 10, "scale_max": 35,
+      "checked": "Always",
+      "source": "PFD: TI-102 on T-102. No limit given in the documents; 15–30 °C is an assumption.",
+      "assumption": true
+    },
+    {
+      "tag": "JI-101", "name": "Stirrer power", "group": "Feeds & utilities", "unit": "W", "decimals": 1,
+      "lo": null, "hi": null, "setpoint": null, "scale_min": 0, "scale_max": 10,
+      "checked": "Not alarmed (information only)",
+      "source": "PFD: JI-101 power / energy on the stirrer motor.",
+      "assumption": false
+    },
+    {
+      "tag": "JQ-101", "name": "Batch energy used", "group": "Feeds & utilities", "unit": "Wh", "decimals": 2,
+      "lo": null, "hi": 50, "setpoint": null, "scale_min": 0, "scale_max": 60,
+      "checked": "During a batch (resets when a new batch starts)",
+      "source": "PFD: count E-101 power in the 50 Wh energy budget. Total = stirrer + E-101 (E-101 part is estimated).",
+      "assumption": true
+    },
+    {
+      "tag": "TSHH-101", "name": "Heater/chiller over-temperature trip", "group": "Feeds & utilities", "unit": "", "decimals": 0,
+      "lo": null, "hi": null, "setpoint": null, "scale_min": 0, "scale_max": 1, "kind": "trip",
+      "checked": "Always",
+      "source": "PFD: E-101 recirculating heater/chiller (TSHH).",
+      "assumption": false
+    },
+    {
+      "tag": "EI-24V", "name": "24 V supply input", "group": "Power", "unit": "V", "decimals": 2,
+      "lo": 18, "hi": 30, "setpoint": 24, "scale_min": 0, "scale_max": 36,
+      "checked": "Always",
+      "source": "Buck converter report (O. Shehadeh, 12 Dec 2026): operating input range 18–30 V.",
+      "assumption": false
+    },
+    {
+      "tag": "EI-5V", "name": "5 V electronics rail", "group": "Power", "unit": "V", "decimals": 3,
+      "lo": 4.75, "hi": 5.25, "setpoint": 5, "scale_min": 4, "scale_max": 6,
+      "checked": "Always",
+      "source": "Buck converter report (O. Shehadeh, 12 Dec 2026): regulated band 4.75–5.25 V, peak ≤ 5.25 V.",
+      "assumption": false
+    }
+  ]
+}
